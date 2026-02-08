@@ -1,0 +1,33 @@
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+  <div>
+    <div class="small text-muted">Langkah {{ idx|add:1 }} dari {{ steps|length }} • 5A Coach</div>
+    <div class="h5 mb-0">Assist: Tanggal berhenti + Plan A / Plan B</div>
+  </div>
+  <div class="small text-muted">Tahap tanaman: <strong>{{ profile.get_stage_display }}</strong></div>
+</div>
+<div class="ttr-chat">
+  <div class="ttr-bubble ttr-bubble-bot">
+    Kita bikin rencana yang “anti gagal”: ada Plan A (ideal) dan Plan B (kalau hari buruk).
+  </div>
+</div>
+
+<form hx-post="{% url 'coach:submit' %}" hx-target="#coachStep" hx-swap="innerHTML" class="mt-2">
+  {% csrf_token %}
+  <div class="mb-2">
+    <label class="form-label fw-semibold">Pilih tanggal berhenti (boleh realistis, tidak harus besok)</label>
+    <input type="date" class="form-control" name="quit_date" value="{{ profile.quit_date|date:'Y-m-d' }}">
+  </div>
+
+  <div class="mb-2">
+    <label class="form-label fw-semibold">Plan A (kalau hari berjalan normal)</label>
+    <textarea class="form-control" rows="3" name="plan_a" placeholder="Contoh: buang rokok, pakai NRT sesuai petunjuk, jalan 10 menit setelah makan...">{{ passport.quit_date.plan_a|default:'' }}</textarea>
+  </div>
+
+  <div class="mb-2">
+    <label class="form-label fw-semibold">Plan B (kalau hari sangat berat / banyak pemicu)</label>
+    <textarea class="form-control" rows="3" name="plan_b" placeholder="Contoh: hindari kumpul perokok, minta teman bantu, gunakan SOS, tidur lebih awal...">{{ passport.quit_date.plan_b|default:'' }}</textarea>
+  </div>
+
+  <button class="btn btn-success">Lanjut</button>
+</form>
+

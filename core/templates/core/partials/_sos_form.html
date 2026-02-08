@@ -1,0 +1,19 @@
+<form 
+  hx-post="{% url 'core:sos_log' %}" 
+  hx-target="#sosStats"
+  hx-swap="innerHTML"
+  class="row g-2">
+  {% csrf_token %}
+  <div class="col-6">
+    <label class="form-label">Craving (0–10)</label>
+    <input type="number" name="craving_level" min="0" max="10" step="1" class="form-control" value="{{ form.craving_level.value|default:0 }}">
+  </div>
+  <div class="col-6">
+    <label class="form-label">Pemicu (opsional)</label>
+    <input type="text" name="trigger_name" class="form-control" placeholder="mis. kopi, after makan" value="{{ form.trigger_name.value|default:'' }}">
+  </div>
+  <div class="col-12 d-flex gap-2">
+    <button class="btn btn-success btn-sm" type="submit">Simpan</button>
+    <button class="btn btn-outline-secondary btn-sm" type="button" onclick="window.ttrToast('Kamu aman. Fokus 1 langkah kecil.')">Butuh kata-kata?</button>
+  </div>
+</form>

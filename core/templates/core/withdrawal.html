@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% block title %}Gejala Putus & Efek Samping - TumbuhTanpaRokok{% endblock %}
+{% block content %}
+<h1 class="h3 mb-2">Gejala Putus Nikotin & Efek Samping</h1>
+<p class="text-muted">Banyak gejala itu sementara. Ini panduan umum—kalau kamu ragu atau gejala berat, konsultasikan tenaga kesehatan.</p>
+
+<div class="row g-3">
+  <div class="col-lg-7">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h2 class="h5">Timeline umum</h2>
+        <div class="ttr-timeline">
+          <div class="ttr-time">
+            <div class="fw-semibold">0–24 jam</div>
+            <ul class="mb-0">
+              <li>Craving mulai muncul, gelisah, sulit fokus.</li>
+              <li>Tips: minum air, napas kotak, ubah rutinitas pemicu.</li>
+            </ul>
+          </div>
+          <div class="ttr-time">
+            <div class="fw-semibold">24–48 jam</div>
+            <ul class="mb-0">
+              <li>Craving bisa memuncak, emosi naik-turun.</li>
+              <li>Tips: olahraga ringan, tidur cukup, dukungan sosial.</li>
+            </ul>
+          </div>
+          <div class="ttr-time">
+            <div class="fw-semibold">3–7 hari</div>
+            <ul class="mb-0">
+              <li>Iritabilitas, gangguan tidur, nafsu makan naik.</li>
+              <li>Tips: makan teratur, camilan sehat, rutinitas tidur.</li>
+            </ul>
+          </div>
+          <div class="ttr-time">
+            <div class="fw-semibold">2–4 minggu</div>
+            <ul class="mb-0">
+              <li>Craving makin jarang tapi bisa “datang tiba-tiba”.</li>
+              <li>Tips: rencana IF–THEN untuk situasi berisiko tinggi.</li>
+            </ul>
+          </div>
+          <div class="ttr-time">
+            <div class="fw-semibold">1–3 bulan</div>
+            <ul class="mb-0">
+              <li>Kebiasaan baru mulai terbentuk. Waspada “percaya diri berlebihan”.</li>
+              <li>Tips: pertahankan check-in, rayakan progres, minta dukungan saat perlu.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <h2 class="h5">Gejala yang sering muncul</h2>
+        <div class="row g-2">
+          <div class="col-md-6"><div class="p-2 bg-light rounded"><strong>Gelisah/iritabilitas</strong><div class="small text-muted">Napas kotak, jalan cepat, musik.</div></div></div>
+          <div class="col-md-6"><div class="p-2 bg-light rounded"><strong>Sulit tidur</strong><div class="small text-muted">Kurangi kafein, rutinitas tidur, hindari layar 30 menit sebelum tidur.</div></div></div>
+          <div class="col-md-6"><div class="p-2 bg-light rounded"><strong>Nafsu makan naik</strong><div class="small text-muted">Porsi kecil lebih sering, air putih, camilan sehat.</div></div></div>
+          <div class="col-md-6"><div class="p-2 bg-light rounded"><strong>Batuk/berdahak</strong><div class="small text-muted">Bisa terjadi saat tubuh membersihkan; minum cukup, pantau.</div></div></div>
+          <div class="col-md-6"><div class="p-2 bg-light rounded"><strong>Sembelit</strong><div class="small text-muted">Serat, buah, jalan, minum air.</div></div></div>
+          <div class="col-md-6"><div class="p-2 bg-light rounded"><strong>Sulit fokus</strong><div class="small text-muted">Kerjakan tugas kecil, gunakan timer 10 menit.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="alert alert-warning">
+      <div class="fw-semibold">Kapan harus mencari bantuan medis?</div>
+      <ul class="mb-0">
+        <li>Nyeri dada hebat, sesak napas berat, pingsan, kebingungan berat.</li>
+        <li>Reaksi alergi berat (bengkak wajah, sulit napas).</li>
+        <li>Perubahan suasana hati ekstrem, halusinasi, atau pikiran menyakiti diri.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <h2 class="h5">Catatan obat (edukasi, bukan resep)</h2>
+        <p class="small text-muted mb-2">
+          Jika kamu mempertimbangkan terapi farmakologis (mis. NRT patch + gum/lozenge, varenicline, bupropion),
+          konsultasikan dokter/apoteker—terutama bila hamil/menyusui, usia &lt;18, riwayat kejang, atau gangguan jiwa berat.
+        </p>
+        <a class="btn btn-outline-success btn-sm" href="{% url 'coach:start' %}">Lihat edukasi obat di Coach Mode</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

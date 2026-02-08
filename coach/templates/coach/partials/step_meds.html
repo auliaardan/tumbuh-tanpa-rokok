@@ -1,0 +1,70 @@
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+  <div>
+    <div class="small text-muted">Langkah {{ idx|add:1 }} dari {{ steps|length }} • 5A Coach</div>
+    <div class="h5 mb-0">Assist: Edukasi obat berhenti merokok (opsional, bukan resep)</div>
+  </div>
+  <div class="small text-muted">Tahap tanaman: <strong>{{ profile.get_stage_display }}</strong></div>
+</div>
+<div class="ttr-chat">
+  <div class="ttr-bubble ttr-bubble-bot">
+    Obat/terapi nikotin bisa membantu sebagian orang, terutama yang punya ketergantungan nikotin. Ini ringkasan edukasi agar kamu bisa diskusi dengan dokter/apoteker.
+  </div>
+</div>
+
+<div class="mt-3">
+  <div class="card">
+    <div class="card-body">
+      <h3 class="h6">1) NRT (Nicotine Replacement Therapy) — patch + gum/lozenge</h3>
+      <ul class="mb-2">
+        <li><strong>Tujuan:</strong> mengurangi gejala putus & craving dengan nikotin dosis terukur (tanpa asap rokok).</li>
+        <li><strong>Umumnya dipakai:</strong> patch harian + bentuk cepat (gum/lozenge) saat craving.</li>
+        <li><strong>Efek samping umum:</strong> iritasi kulit (patch), mual/cegukan/nyeri rahang (gum), sakit tenggorokan (lozenge).</li>
+        <li><strong>Catatan aman:</strong> gunakan sesuai petunjuk produk/tenaga kesehatan. Bila punya penyakit jantung tidak stabil atau baru serangan jantung, konsultasikan dulu.</li>
+      </ul>
+
+      <h3 class="h6">2) Varenicline</h3>
+      <ul class="mb-2">
+        <li><strong>Tujuan:</strong> mengurangi craving dan “reward” saat merokok.</li>
+        <li><strong>Efek samping umum:</strong> mual, mimpi terasa jelas, sulit tidur.</li>
+        <li><strong>Waspada:</strong> perubahan mood berat, gelisah ekstrem, pikiran menyakiti diri — segera hubungi tenaga kesehatan.</li>
+      </ul>
+
+      <h3 class="h6">3) Bupropion (SR)</h3>
+      <ul class="mb-0">
+        <li><strong>Efek samping umum:</strong> insomnia, mulut kering, gelisah.</li>
+        <li><strong>Kontraindikasi/perhatian:</strong> riwayat kejang, gangguan makan (anoreksia/bulimia), penggunaan MAOI, atau kondisi tertentu lain — wajib diskusi dokter.</li>
+      </ul>
+
+      <hr>
+      <div class="alert alert-warning mb-0">
+        <div class="fw-semibold">Selalu konsultasikan dulu bila:</div>
+        <ul class="mb-0">
+          <li>Hamil/menyusui</li>
+          <li>Usia &lt; 18 tahun</li>
+          <li>Riwayat kejang</li>
+          <li>Gejala psikologis berat (depresi berat, halusinasi, pikiran menyakiti diri)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<form hx-post="{% url 'coach:submit' %}" hx-target="#coachStep" hx-swap="innerHTML" class="mt-3">
+  {% csrf_token %}
+  <div class="mb-2">
+    <label class="form-label fw-semibold">Apakah kamu ingin mempertimbangkan obat/NRT?</label>
+    <select class="form-select" name="interest">
+      <option value="">Belum memutuskan</option>
+      <option value="nrt">Mungkin NRT (patch + gum/lozenge)</option>
+      <option value="varenicline">Mungkin varenicline</option>
+      <option value="bupropion">Mungkin bupropion</option>
+      <option value="none">Tidak, fokus strategi perilaku dulu</option>
+    </select>
+  </div>
+  <div class="mb-2">
+    <label class="form-label fw-semibold">Catatan untuk dibawa saat konsultasi (opsional)</label>
+    <textarea class="form-control" name="notes" rows="2" placeholder="Mis: saya merokok 15/hari, rokok pertama &lt;30 menit, sering craving setelah makan...">{{ passport.meds.notes|default:'' }}</textarea>
+  </div>
+  <button class="btn btn-success">Lanjut</button>
+</form>
+

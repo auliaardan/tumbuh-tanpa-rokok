@@ -1,0 +1,25 @@
+<div class="ttr-plant-wrap text-center">
+  <div class="ttr-plant {% if profile.is_wilted %}ttr-wilted{% endif %} ttr-stage-{{ profile.stage }}">
+    <svg viewBox="0 0 200 200" width="180" height="180" aria-label="Tanaman virtual">
+      <!-- Pot -->
+      <rect x="55" y="140" width="90" height="35" rx="6" class="ttr-pot" />
+      <rect x="50" y="132" width="100" height="14" rx="6" class="ttr-pot-rim" />
+      <!-- Stem -->
+      <rect x="97" y="88" width="6" height="55" rx="3" class="ttr-stem" />
+      <!-- Leaves -->
+      <path d="M100 110 C75 105, 75 125, 100 125" class="ttr-leaf-left"/>
+      <path d="M100 115 C125 110, 125 130, 100 130" class="ttr-leaf-right"/>
+      <!-- Flower -->
+      <circle cx="100" cy="80" r="10" class="ttr-flower" />
+      <!-- Canopy -->
+      <circle cx="100" cy="70" r="36" class="ttr-canopy" />
+    </svg>
+    <div class="small mt-2">
+      {% if profile.is_wilted %}
+        <span class="badge text-bg-warning">Layu sementara (bisa pulih!)</span>
+      {% else %}
+        <span class="badge text-bg-success">Tahap: {{ profile.get_stage_display }}</span>
+      {% endif %}
+    </div>
+  </div>
+</div>

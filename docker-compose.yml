@@ -1,0 +1,32 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-ttr}
+      POSTGRES_USER: ${POSTGRES_USER:-ttr}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ttr}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  web:
+    build: .
+    depends_on:
+      - db
+    env_file:
+      - .env
+    environment:
+      # Default DATABASE_URL for compose; can be overridden in .env
+      DATABASE_URL: ${DATABASE_URL:-postgres://ttr:ttr@db:5432/ttr}
+      DJANGO_SETTINGS_MODULE: ${DJANGO_SETTINGS_MODULE:-tumbuh_tanpa_rokok.settings.dev}
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-*}
+      DJANGO_DEBUG: ${DJANGO_DEBUG:-1}
+    ports:
+      - "8000:8000"
+    command: python manage.py runserver 0.0.0.0:8000
+
+volumes:
+  pgdata:

@@ -1,0 +1,13 @@
+<div class="p-2 bg-light rounded">
+  <div class="d-flex justify-content-between align-items-center">
+    <div>
+      <div class="small text-muted">Hari ini</div>
+      <div class="fw-semibold">Craving terakhir: {{ log.craving_level }}/10</div>
+      {% if log.trigger_name %}<div class="small text-muted">Pemicu: {{ log.trigger_name }}</div>{% endif %}
+    </div>
+    <div class="text-end">
+      <div class="small text-muted">Embun Points</div>
+      <div class="fw-semibold">{{ profile.embun_points }}</div>
+    </div>
+  </div>
+</div>

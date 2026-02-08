@@ -1,0 +1,31 @@
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+  <div>
+    <div class="small text-muted">Langkah {{ idx|add:1 }} dari {{ steps|length }} • 5A Coach</div>
+    <div class="h5 mb-0">Assist: Dukungan & akuntabilitas</div>
+  </div>
+  <div class="small text-muted">Tahap tanaman: <strong>{{ profile.get_stage_display }}</strong></div>
+</div>
+<div class="ttr-chat">
+  <div class="ttr-bubble ttr-bubble-bot">
+    Dukungan bukan berarti kamu lemah. Itu strategi. Pilih 1 orang + 1 layanan yang bisa kamu hubungi saat berat.
+  </div>
+</div>
+
+<form hx-post="{% url 'coach:submit' %}" hx-target="#coachStep" hx-swap="innerHTML" class="mt-2">
+  {% csrf_token %}
+  <div class="mb-2">
+    <label class="form-label fw-semibold">Buddy (teman/keluarga) yang bisa kamu kabari</label>
+    <input class="form-control" name="buddy" placeholder="Nama/nomor (opsional)" value="{{ passport.support.buddy|default:'' }}">
+  </div>
+  <div class="mb-2">
+    <label class="form-label fw-semibold">Siapa di rumah yang bisa mendukung?</label>
+    <input class="form-control" name="family" placeholder="mis. pasangan, orang tua" value="{{ passport.support.family|default:'' }}">
+  </div>
+  <div class="mb-2">
+    <label class="form-label fw-semibold">Rencana dukungan (2–3 poin)</label>
+    <textarea class="form-control" name="support_plan" rows="3" placeholder="Contoh: minta tidak menawarkan rokok; ajak jalan; telepon Quitline kalau berat...">{{ passport.support.support_plan|default:'' }}</textarea>
+    <div class="form-text">Kamu juga bisa pakai Quitline & Quitina (lihat kotak bantuan di layar).</div>
+  </div>
+  <button class="btn btn-success">Lanjut</button>
+</form>
+

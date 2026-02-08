@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Belajar - TumbuhTanpaRokok{% endblock %}
+{% block content %}
+<h1 class="h3 mb-1">Learn Hub</h1>
+<p class="text-muted">Modul 3–5 menit. Setelah lulus kuis, kamu dapat Embun Points.</p>
+
+<div class="row g-3">
+  {% for m in modules %}
+  <div class="col-md-6">
+    <div class="card h-100">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <div class="fw-semibold">{{ m.title }}</div>
+            <div class="text-muted small">{{ m.minutes }} menit • +{{ m.points }} poin</div>
+          </div>
+          {% if m.id in completed_ids %}
+            <span class="badge text-bg-success">Selesai</span>
+          {% else %}
+            <span class="badge text-bg-light">Baru</span>
+          {% endif %}
+        </div>
+        <a class="btn btn-outline-success btn-sm mt-3" href="{% url 'learn:module' m.slug %}">Buka modul</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

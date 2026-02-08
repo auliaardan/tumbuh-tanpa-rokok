@@ -1,0 +1,24 @@
+{% if passed %}
+<div class="alert alert-success">
+  <strong>Hebat!</strong> Skor kamu {{ correct }}/{{ items|length }}. Poin modul sudah ditambahkan (jika belum).
+</div>
+{% else %}
+<div class="alert alert-warning">
+  Skor kamu {{ correct }}/{{ items|length }}. Tidak apa-apa — baca ulang bagian yang masih bingung lalu coba lagi.
+</div>
+{% endif %}
+
+<div class="card">
+  <div class="card-body">
+    <div class="fw-semibold mb-2">Jawaban benar</div>
+    <ol class="mb-0">
+      {% for it in items %}
+        <li class="mb-2">
+          <div class="small text-muted">{{ it.q.question }}</div>
+          <div>Jawaban benar: <strong>{{ it.correct_text }}</strong></div>
+          {% if it.q.explanation %}<div class="small text-muted">{{ it.q.explanation }}</div>{% endif %}
+        </li>
+      {% endfor %}
+    </ol>
+  </div>
+</div>

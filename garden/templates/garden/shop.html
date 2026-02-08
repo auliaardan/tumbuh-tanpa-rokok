@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Toko - TumbuhTanpaRokok{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+  <div>
+    <h1 class="h3 mb-1">Toko</h1>
+    <div class="text-muted">Tukar Embun Points untuk kosmetik (pot/stiker/skin pet). Tidak ada mekanik judi.</div>
+  </div>
+  <a class="btn btn-outline-success" href="{% url 'garden:dashboard' %}">Kembali</a>
+</div>
+
+<div class="alert alert-info mt-3">
+  <strong>Poin kamu:</strong> {{ ttr_profile.embun_points }} • Dapat poin dari check-in, quest, belajar, dan log craving.
+</div>
+
+<div id="shopList">
+  {% include 'garden/partials/_shop_list.html' with items=items owned=owned %}
+</div>
+{% endblock %}

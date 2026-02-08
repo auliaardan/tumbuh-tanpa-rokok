@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% load util_tags %}
+{% block title %}Log - TumbuhTanpaRokok{% endblock %}
+{% block content %}
+<h1 class="h3 mb-1">Logs</h1>
+<p class="text-muted">Lihat pola: kapan kamu paling sering craving, dan pemicu apa yang paling muncul.</p>
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+  <div class="h5 mb-0">{{ month }}/{{ year }}</div>
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-secondary btn-sm" href="?y={{ prev_y }}&m={{ prev_m }}">◀</a>
+    <a class="btn btn-outline-secondary btn-sm" href="?y={{ today.year }}&m={{ today.month }}">Bulan ini</a>
+    <a class="btn btn-outline-secondary btn-sm" href="?y={{ next_y }}&m={{ next_m }}">▶</a>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="card">
+      <div class="card-body p-2">
+        <div class="table-responsive">
+          <table class="table table-bordered table-sm mb-0 align-middle text-center">
+            <thead class="table-light">
+              <tr>
+                <th>Sen</th><th>Sel</th><th>Rab</th><th>Kam</th><th>Jum</th><th>Sab</th><th>Min</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for week in weeks %}
+              <tr>
+                {% for d in week %}
+                  <td class="{% if d.month != month %}text-muted bg-light{% endif %}">
+                    <div class="small">{{ d.day }}</div>
+                    {% if d.month == month %}
+                      {% with l=log_by_day|get_item:d.day %}
+                        {% if l %}
+                          {% if l.smoked %}
+                            <span class="badge text-bg-warning">Slip</span>
+                          {% else %}
+                            <span class="badge text-bg-success">Bebas</span>
+                          {% endif %}
+                        {% endif %}
+                      {% endwith %}
+                    {% endif %}
+                  </td>
+                {% endfor %}
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mt-3">
+      <div class="card-body">
+        <h2 class="h6 mb-2">Rincian bulan ini</h2>
+        {% if logs %}
+          <div class="list-group">
+            {% for l in logs %}
+              <div class="list-group-item">
+                <div class="d-flex justify-content-between">
+                  <div class="fw-semibold">{{ l.date }}</div>
+                  {% if l.smoked %}<span class="badge text-bg-warning">Slip</span>{% else %}<span class="badge text-bg-success">Bebas</span>{% endif %}
+                </div>
+                <div class="small text-muted">Craving: {{ l.craving_level }}/10 • Mood: {{ l.get_mood_display }} • Tidur: {{ l.sleep_quality }}/5</div>
+                {% if l.trigger_name %}<div class="small">Pemicu: {{ l.trigger_name }}</div>{% endif %}
+                {% if l.notes %}<div class="small text-muted">{{ l.notes }}</div>{% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="text-muted small">Belum ada data bulan ini.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card">
+      <div class="card-body">
+        <h2 class="h6 mb-2">Pemicu terbanyak</h2>
+        {% if top_triggers %}
+          <ol class="mb-0">
+            {% for name,count in top_triggers %}
+              <li>{{ name }} <span class="text-muted">({{ count }})</span></li>
+            {% endfor %}
+          </ol>
+        {% else %}
+          <div class="text-muted small">Belum ada pemicu tercatat.</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="alert alert-info mt-3">
+      <div class="fw-semibold">Tips pola</div>
+      <div class="small">Kalau pemicu tertentu dominan (mis. kopi / setelah makan), buat rencana IF–THEN yang spesifik, lalu latih 1 minggu.</div>
+    </div>
+  </div>
+</div>
+{% endblock %}

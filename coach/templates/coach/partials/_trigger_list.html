@@ -1,0 +1,23 @@
+<div id="triggerList">
+  {% if triggers %}
+    <div class="list-group mb-2">
+      {% for t in triggers %}
+        <div class="list-group-item">
+          <div class="d-flex justify-content-between align-items-start gap-2">
+            <div>
+              <div class="fw-semibold">{{ t.name }} <span class="badge text-bg-light">{{ t.get_category_display }}</span></div>
+              {% if t.coping_plan %}<div class="small text-muted">{{ t.coping_plan }}</div>{% endif %}
+            </div>
+            <button class="btn btn-sm btn-outline-danger"
+              hx-post="{% url 'coach:delete_trigger' t.id %}"
+              hx-target="#triggerList"
+              hx-swap="outerHTML"
+              type="button">Hapus</button>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="text-muted small mb-2">Belum ada pemicu. Tambahkan 1–3 pemicu paling sering.</div>
+  {% endif %}
+</div>

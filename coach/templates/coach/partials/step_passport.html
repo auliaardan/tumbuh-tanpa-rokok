@@ -1,0 +1,85 @@
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+  <div>
+    <div class="small text-muted">Langkah {{ idx|add:1 }} dari {{ steps|length }} • 5A Coach</div>
+    <div class="h5 mb-0">Arrange: My Quit Passport (ringkas & bisa dicetak)</div>
+  </div>
+  <div class="small text-muted">Tahap tanaman: <strong>{{ profile.get_stage_display }}</strong></div>
+</div>
+<div class="ttr-chat">
+  <div class="ttr-bubble ttr-bubble-bot">
+    Mantap. Ini “paspor berhenti” kamu—ringkasan rencana. Kamu bisa cetak atau simpan.
+  </div>
+</div>
+
+<div class="card mt-2">
+  <div class="card-body">
+    <div class="row g-2">
+      <div class="col-md-6">
+        <div class="small text-muted">Tanggal berhenti</div>
+        <div class="fw-semibold">{{ profile.quit_date|default:"(belum dipilih)" }}</div>
+      </div>
+      <div class="col-md-6">
+        <div class="small text-muted">Kesiapan</div>
+        <div class="fw-semibold">{{ profile.readiness_score }}/10</div>
+      </div>
+      <div class="col-12">
+        <div class="small text-muted">Alasan</div>
+        <div class="fw-semibold">{{ passport.why.reasons|default:"(belum diisi)" }}</div>
+      </div>
+      <div class="col-12">
+        <div class="small text-muted">Plan A</div>
+        <div>{{ passport.quit_date.plan_a|default:"-" }}</div>
+      </div>
+      <div class="col-12">
+        <div class="small text-muted">Plan B</div>
+        <div>{{ passport.quit_date.plan_b|default:"-" }}</div>
+      </div>
+      <div class="col-12">
+        <div class="small text-muted">Pemicu & coping plan</div>
+        {% if triggers %}
+          <ul class="mb-0">
+            {% for t in triggers %}
+              <li><strong>{{ t.name }}</strong> → {{ t.coping_plan|default:"(buat coping plan)" }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <div class="text-muted">Belum ada pemicu.</div>
+        {% endif %}
+      </div>
+      <div class="col-12">
+        <div class="small text-muted">Dukungan</div>
+        <div><strong>Buddy:</strong> {{ passport.support.buddy|default:"-" }} • <strong>Keluarga:</strong> {{ passport.support.family|default:"-" }}</div>
+        <div>{{ passport.support.support_plan|default:"-" }}</div>
+      </div>
+      <div class="col-12">
+        <div class="small text-muted">Catatan obat (opsional)</div>
+        <div>{{ passport.meds.interest|default:"-" }} — {{ passport.meds.notes|default:"" }}</div>
+      </div>
+    </div>
+
+    <hr>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-outline-success btn-sm" href="{% url 'coach:passport_print' %}" target="_blank">Buka versi cetak</a>
+      <a class="btn btn-outline-secondary btn-sm" href="{% url 'garden:dashboard' %}">Kembali ke Taman</a>
+    </div>
+  </div>
+</div>
+
+<form hx-post="{% url 'coach:submit' %}" hx-target="#coachStep" hx-swap="innerHTML" class="mt-3">
+  {% csrf_token %}
+  <div class="card">
+    <div class="card-body">
+      <h3 class="h6">Atur tindak lanjut (Arrange)</h3>
+      <div class="mb-2">
+        <label class="form-label">Jam check-in yang kamu mau</label>
+        <input class="form-control" name="checkin_time" placeholder="mis. 21.00" value="{{ passport.arrange.checkin_time|default:'' }}">
+      </div>
+      <div class="mb-2">
+        <label class="form-label">Siapa yang akan kamu kabari minggu ini?</label>
+        <input class="form-control" name="followup" placeholder="mis. buddy / keluarga / dokter" value="{{ passport.arrange.followup|default:'' }}">
+      </div>
+      <button class="btn btn-success">Selesai</button>
+    </div>
+  </div>
+</form>
+

@@ -1,0 +1,26 @@
+<div class="list-group-item d-flex align-items-center justify-content-between" id="quest-{{ quest.id }}">
+  <div class="me-2">
+    {% if quest.id in completed_ids %}
+      <div class="fw-semibold text-decoration-line-through text-muted">{{ quest.title }}</div>
+    {% else %}
+      <div class="fw-semibold">{{ quest.title }}</div>
+    {% endif %}
+    <div class="small text-muted">+{{ quest.points }} Embun Points</div>
+  </div>
+
+  {% if quest.id in completed_ids %}
+    <button
+      class="btn btn-sm btn-outline-secondary"
+      hx-post="{% url 'garden:quest_toggle' quest.id %}"
+      hx-target="#quest-{{ quest.id }}"
+      hx-swap="outerHTML"
+      type="button">Batal</button>
+  {% else %}
+    <button
+      class="btn btn-sm btn-outline-success"
+      hx-post="{% url 'garden:quest_toggle' quest.id %}"
+      hx-target="#quest-{{ quest.id }}"
+      hx-swap="outerHTML"
+      type="button">Selesai</button>
+  {% endif %}
+</div>

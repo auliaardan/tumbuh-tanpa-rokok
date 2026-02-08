@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% load humanize %}
+{% block title %}TumbuhTanpaRokok - Berhenti merokok dengan cara yang hangat{% endblock %}
+{% block content %}
+{% include 'partials/_help_sticky.html' %}
+
+<div class="row g-4 align-items-start">
+  <div class="col-lg-6">
+    <h1 class="display-6 fw-bold">Berhenti merokok, tapi tetap manusia.</h1>
+    <p class="lead mb-2">
+      TumbuhTanpaRokok membantu kamu membuat rencana berhenti yang jelas, punya alat harian, dan tetap ramah saat kamu slip.
+    </p>
+    <p class="text-muted">
+      Fokus kita: langkah kecil yang konsisten. Relapse bukan “gagal”—itu data untuk belajar.
+    </p>
+
+    <div class="card mb-3">
+      <div class="card-body">
+        <h2 class="h5 mb-3">Mulai dari data singkat (1 menit)</h2>
+        <form method="post" class="row g-2">
+          {% csrf_token %}
+          <div class="col-6">
+            <label class="form-label">Rokok/hari</label>
+            {{ form.baseline_cigarettes_per_day }}
+          </div>
+          <div class="col-6">
+            <label class="form-label">Biaya/pack (Rp)</label>
+            {{ form.cost_per_pack }}
+          </div>
+          <div class="col-6">
+            <label class="form-label">Batang/pack</label>
+            {{ form.cigs_per_pack }}
+          </div>
+          <div class="col-6">
+            <label class="form-label">Waktu rokok pertama (menit)</label>
+            {{ form.time_to_first_cig_minutes }}
+          </div>
+          <div class="col-12">
+            <label class="form-label">Kesiapan berhenti (0–10)</label>
+            {{ form.readiness_score }}
+            <div class="form-text">Kalau &lt;7, Coach Mode akan bantu dengan modul 5R dulu.</div>
+          </div>
+          <div class="col-12 d-flex flex-wrap gap-2 mt-2">
+            <button class="btn btn-success" name="next" value="coach">Mulai dengan Coach Mode</button>
+            <button class="btn btn-outline-success" name="next" value="taman">Lihat Taman Saya</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="alert alert-info">
+      <div class="fw-semibold">Tip hari ini</div>
+      <div>{{ ttr_tip_of_day }}</div>
+    </div>
+
+    <div class="small text-muted">
+      <strong>Catatan aman:</strong> Kalau kamu hamil/menyusui, usia &lt;18, punya riwayat kejang,
+      penyakit jantung tidak stabil, atau gejala psikologis berat, sebaiknya konsultasi dokter/apoteker sebelum pakai obat berhenti merokok.
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <h2 class="h5 mb-1">Tanamanmu</h2>
+            <div class="text-muted">Tumbuh dari kebiasaan kecil yang kamu ulang.</div>
+          </div>
+          <span class="badge text-bg-success">Embun Points: {{ ttr_profile.embun_points }}</span>
+        </div>
+
+        <div class="my-3">
+          {% include 'garden/partials/_plant.html' with profile=ttr_profile %}
+        </div>
+
+        <div class="row g-2">
+          <div class="col-6">
+            <div class="p-2 bg-light rounded">
+              <div class="small text-muted">Streak saat ini</div>
+              <div class="h4 mb-0">{{ ttr_profile.current_streak }} hari</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="p-2 bg-light rounded">
+              <div class="small text-muted">Hemat (estimasi)</div>
+              <div class="h4 mb-0">Rp {{ ttr_profile.money_saved_estimate|default:0|intcomma }}</div>
+            </div>
+          </div>
+        </div>
+
+        <hr>
+        <h3 class="h6">Cara kerjanya</h3>
+        <ul class="mb-0">
+          <li><strong>Check-in harian</strong> (tanpa reload) untuk streak dan refleksi.</li>
+          <li><strong>Quest</strong> harian/mingguan untuk poin dan pertumbuhan.</li>
+          <li>Kalau slip, tanaman <strong>tidak mati</strong> — hanya layu 24–72 jam dan bisa pulih lewat <strong>Recovery Quest</strong>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

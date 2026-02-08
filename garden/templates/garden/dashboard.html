@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% load humanize %}
+{% block title %}Taman Saya - TumbuhTanpaRokok{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+  <div>
+    <h1 class="h3 mb-1">Taman Saya</h1>
+    <div class="text-muted">Check-in hari ini, selesaikan quest, dan lihat tanamanmu tumbuh.</div>
+  </div>
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-success" href="{% url 'core:sos' %}">Craving SOS</a>
+    <a class="btn btn-outline-light border border-success text-success" href="{% url 'garden:shop' %}">Toko</a>
+  </div>
+</div>
+
+<div class="row g-3 mt-1">
+  <div class="col-lg-5">
+    <div id="dashStats">
+      {% include 'garden/partials/_dashboard_stats.html' with profile=ttr_profile log=log flags=None %}
+    </div>
+
+    <div class="card mt-3">
+      <div class="card-body">
+        <h2 class="h5">Check-in hari ini (tanpa reload)</h2>
+        <div id="checkinWrap">
+          {% include 'garden/partials/_checkin_form.html' %}
+        </div>
+        {% if show_recovery %}
+          <div class="alert alert-warning mt-3 mb-0">
+            <div class="fw-semibold">Recovery Mode</div>
+            <div>{{ recovery_message }}</div>
+            <div class="small text-muted mt-1">Tanaman bisa pulih jika kamu selesaikan 1–2 Recovery Quest.</div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="card mt-3">
+      <div class="card-body">
+        <h2 class="h6 mb-2">Pencapaian terbaru</h2>
+        {% if achievements %}
+          <div class="d-flex flex-wrap gap-2">
+            {% for pa in achievements %}
+              <span class="badge text-bg-success" title="{{ pa.achievement.description }}">{{ pa.achievement.title }}</span>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="text-muted small">Belum ada, tapi akan muncul seiring streak & misi.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h2 class="h5 mb-2">Misi hari ini</h2>
+        <div class="small text-muted mb-2">Selesaikan 3 misi untuk Embun Points dan pertumbuhan tanaman.</div>
+        <div class="list-group">
+          {% for q in daily_quests %}
+            {% include 'garden/partials/_quest_row.html' with quest=q completed_ids=completed_quest_ids today=today %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="card mb-3">
+      <div class="card-body">
+        <h2 class="h5 mb-2">Misi mingguan</h2>
+        <div class="list-group">
+          {% for q in weekly_quests %}
+            {% include 'garden/partials/_quest_row.html' with quest=q completed_ids=completed_quest_ids today=today %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    {% if show_recovery and recovery_quests %}
+    <div class="card">
+      <div class="card-body">
+        <h2 class="h5 mb-2">Recovery Quest</h2>
+        <div class="list-group">
+          {% for q in recovery_quests %}
+            {% include 'garden/partials/_quest_row.html' with quest=q completed_ids=completed_quest_ids today=today %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

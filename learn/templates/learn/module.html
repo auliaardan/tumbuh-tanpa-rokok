@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}{{ module.title }} - TumbuhTanpaRokok{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+  <div>
+    <h1 class="h4 mb-1">{{ module.title }}</h1>
+    <div class="text-muted">{{ module.minutes }} menit • +{{ module.points }} poin jika lulus kuis</div>
+  </div>
+  <a class="btn btn-outline-secondary btn-sm" href="{% url 'learn:hub' %}">Kembali</a>
+</div>
+
+<div class="card mt-3">
+  <div class="card-body">
+    {{ module.body_html|safe }}
+  </div>
+</div>
+
+<div class="card mt-3">
+  <div class="card-body">
+    <h2 class="h5">Kuis singkat</h2>
+    {% if completed %}
+      <div class="alert alert-success">Modul ini sudah kamu selesaikan. Kamu boleh mengulang kuis kapan saja.</div>
+    {% endif %}
+
+    <form hx-post="{% url 'learn:quiz_submit' module.slug %}" hx-target="#quizResult" hx-swap="innerHTML" class="mt-2">
+      {% csrf_token %}
+      {% for q in questions %}
+        <div class="mb-3">
+          <div class="fw-semibold">{{ forloop.counter }}. {{ q.question }}</div>
+          {% for opt in q.options %}
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="q{{ q.id }}" id="q{{ q.id }}_{{ forloop.counter0 }}" value="{{ forloop.counter0 }}">
+              <label class="form-check-label" for="q{{ q.id }}_{{ forloop.counter0 }}">{{ opt }}</label>
+            </div>
+          {% endfor %}
+        </div>
+      {% endfor %}
+      <button class="btn btn-success">Kirim jawaban</button>
+    </form>
+
+    <div id="quizResult" class="mt-3"></div>
+  </div>
+</div>
+{% endblock %}

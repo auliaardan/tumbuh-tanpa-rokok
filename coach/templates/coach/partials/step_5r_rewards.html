@@ -1,0 +1,21 @@
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+  <div>
+    <div class="small text-muted">Langkah {{ idx|add:1 }} dari {{ steps|length }} • 5A Coach</div>
+    <div class="h5 mb-0">5R — Rewards (Apa hadiah kalau berhenti?)</div>
+  </div>
+  <div class="small text-muted">Tahap tanaman: <strong>{{ profile.get_stage_display }}</strong></div>
+</div>
+<div class="ttr-chat">
+  <div class="ttr-bubble ttr-bubble-bot">
+    Kesiapan itu bisa naik turun. 5R membantu kamu menemukan alasan yang “nempel” dan rintangan yang bisa diatasi.
+  </div>
+</div>
+
+<form hx-post="{% url 'coach:submit' %}" hx-target="#coachStep" hx-swap="innerHTML" class="mt-2">
+  {% csrf_token %}
+  <div class="mb-2">
+    <label class="form-label fw-semibold">Hadiah apa yang kamu harapkan setelah berhenti (napas, energi, hemat, relasi)?</label>
+    <textarea name="answer" rows="3" class="form-control" placeholder="Tulis singkat saja...">{{ passport.5r_rewards.answer|default:'' }}</textarea>
+  </div>
+  <button class="btn btn-success">Lanjut</button>
+</form>
